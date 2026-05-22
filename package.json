@@ -1,0 +1,52 @@
+{
+  "name": "opencode-mcp-manager",
+  "version": "0.1.0",
+  "description": "Project-scoped MCP activation plugin for opencode",
+  "type": "module",
+  "main": "./dist/mcp-profile.js",
+  "types": "./dist/mcp-profile.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/mcp-profile.d.ts",
+      "import": "./dist/mcp-profile.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "clean": "rm -rf dist",
+    "build": "npm run clean && tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "prepublishOnly": "npm run build && npm run test"
+  },
+  "keywords": [
+    "opencode",
+    "mcp",
+    "plugin",
+    "typescript"
+  ],
+  "author": "Ariel Serranoni",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git@github.com:aserranoni/opencode-mcp-manager.git"
+  },
+  "bugs": {
+    "url": "https://github.com/aserranoni/opencode-mcp-manager/issues"
+  },
+  "homepage": "https://github.com/aserranoni/opencode-mcp-manager#readme",
+  "peerDependencies": {
+    "@opencode-ai/plugin": ">=1.15.0"
+  },
+  "devDependencies": {
+    "@opencode-ai/plugin": "^1.15.5",
+    "@types/node": "^22.15.30",
+    "typescript": "^5.8.3",
+    "vitest": "^2.1.8",
+    "yaml": "^2.8.1"
+  }
+}
